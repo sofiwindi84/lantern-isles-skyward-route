@@ -255,11 +255,14 @@ function frame(now) {
   if (state.quest.stage === 0 && Math.floor(state.t * 2) !== Math.floor((state.t - dt) * 2)) {
     refreshObjective();
   }
-  // The camera trails the keeper with a lookahead toward her stride.
+  // The camera trails the keeper with a lookahead toward her stride;
+  // photo spots hold their framing still.
+  if (!state.photo) {
   const lookX = state.player.x + state.player.vx * 0.55 - state.view.w / 2;
   const lookY = state.player.y + state.player.vy * 0.55 - state.view.h / 2;
   state.cam.x += (clamp(lookX, -120, WORLD.width - state.view.w + 120) - state.cam.x) * Math.min(1, dt * 3.2);
   state.cam.y += (clamp(lookY, -120, WORLD.height - state.view.h + 120) - state.cam.y) * Math.min(1, dt * 3.2);
+  }
   const pal = drawWorld(ctx, state);
   drawSparkles();
   drawHud(ctx, state, pal);
@@ -323,10 +326,11 @@ function stagePhotoSpot() {
     1: { x: 858, y: 1232, dayT: 0.2, held: 3, stage: 0, toast: "Crossing to Crystal Grove — the skyward route ahead." },
     2: { x: 1740, y: 1330, dayT: 0.56, held: 6, stage: 1, toast: "Glass Falls at dusk — the lighthouse waits east." },
     3: { x: 2480, y: 1080, dayT: 0.76, held: 6, stage: 2, toast: "Night at the Moon Shrine — ring the bell (E)." },
-    4: { x: 2712, y: 1612, dayT: 0.62, held: 6, stage: 3, toast: "The Ember Lighthouse burns again — home to the harbor." },
+    4: { x: 2884, y: 1736, dayT: 0.62, held: 6, stage: 3, camDy: -210, toast: "The Ember Lighthouse burns again — home to the harbor." },
   };
   const spot = spots[shot];
   if (!spot) return;
+  state.photo = true;
   state.player.x = spot.x;
   state.player.y = spot.y;
   state.dayT = spot.dayT;
@@ -335,12 +339,13 @@ function stagePhotoSpot() {
   state.distance = 420 + Number(shot) * 310;
   setStage(spot.stage);
   snapCamera();
+  if (spot.camDy) state.cam.y += spot.camDy;
   toast(spot.toast, 60);
 }
 
 refreshObjective();
-stagePhotoSpot();
 snapCamera();
+stagePhotoSpot();
 toast("Welcome, keeper. Gather 6 sky crystals — follow the golden route.", 6);
 if (new URLSearchParams(location.search).get("shot")) {
   const shot = new URLSearchParams(location.search).get("shot");

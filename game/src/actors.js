@@ -10,7 +10,7 @@ const ISLANDERS = [
   { name: "Ilsa",  island: "falls",  cloak: "#7b5ea7", line: "The falls sing in glass." },
   { name: "Tobin", island: "mill",   cloak: "#d9a441", line: "Wind's turning. Feel it?" },
   { name: "Sef",   island: "shrine", cloak: "#5468b8", line: "Ring the bell, wake the moon." },
-  { name: "Ada",   island: "ember",  cloak: "#c1666b", line: "The lamp misses its light." },
+  { name: "Ada",   island: "ember",  cloak: "#c1666b", line: "The beam guides the koi home." },
   { name: "Noor",  island: "observ", cloak: "#2a9d8f", line: "Stars keep the old map." },
   { name: "Bram",  island: "meadow", cloak: "#8a7967", line: "The meadow hums at noon." },
 ];
